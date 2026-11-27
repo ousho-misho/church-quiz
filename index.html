@@ -10,361 +10,187 @@
   <link rel="icon" href="./images/church-logo.jpg">
   <link rel="apple-touch-icon" href="./images/church-logo.jpg">
   <script src="./js/qrcode.min.js"></script>
-
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f7fa;
-      margin: 0;
-      padding: 0;
-      color: #222;
-    }
-
-    .header {
-      background: #0d6efd;
-      color: white;
-      text-align: center;
-      padding: 20px;
-      border-radius: 0 0 20px 20px;
-    }
-
-    .header img {
-      width: 90px;
-      height: 90px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: white;
-      padding: 5px;
-    }
-
-    .header h1 { margin: 10px 0 5px; }
-    .header p { margin: 0; }
-
-    .container {
-      max-width: 700px;
-      margin: auto;
-      padding: 20px;
-    }
-
-    .timer {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      text-align: center;
-      font-size: 25px;
-      font-weight: bold;
-      color: #d9534f;
-      background: white;
-      margin: 20px 0;
-      padding: 15px;
-      border-radius: 15px;
-      box-shadow: 0 2px 8px rgba(0,0,0,.12);
-    }
-
-    #timer {
-      font-size: 30px;
-      font-weight: bold;
-    }
-
-    .info, .question {
-      background: white;
-      padding: 18px;
-      border-radius: 15px;
-      margin-bottom: 15px;
-      box-shadow: 0 2px 8px rgba(0,0,0,.08);
-    }
-
-    input[type="text"] {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 12px;
-      margin-top: 8px;
-      margin-bottom: 12px;
-      border: 1px solid #ccc;
-      border-radius: 10px;
-      font-size: 16px;
-    }
-
-    .question h3 {
-      margin-top: 0;
-      color: #0d6efd;
-      font-size: 18px;
-      line-height: 1.6;
-    }
-
-    label {
-      display: block;
-      padding: 10px;
-      margin: 7px 0;
-      background: #f1f3f5;
-      border-radius: 10px;
-      cursor: pointer;
-      line-height: 1.6;
-    }
-
-    label:hover { background: #e2e6ea; }
-    label input[type="radio"] { margin-left: 8px; }
-
-    #submitBtn {
-      width: 100%;
-      padding: 15px;
-      border: none;
-      border-radius: 12px;
-      background: #198754;
-      color: white;
-      font-size: 18px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 10px;
-      margin-bottom: 30px;
-    }
-
-    #submitBtn:hover { background: #157347; }
-
-    #submitBtn:disabled {
-      background: #777;
-      cursor: not-allowed;
-    }
-
-    #result {
-      display: none;
-      background: white;
-      margin-top: 20px;
-      padding: 20px;
-      border-radius: 15px;
-      text-align: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,.08);
-    }
-
-    #scoreText {
-      font-size: 25px;
-      font-weight: bold;
-      color: #198754;
-    }
-
-    #qrcode {
-      margin-top: 20px;
-      overflow: auto;
-    }
-
-    #qrcode svg {
-      max-width: 100%;
-      height: auto;
-    }
-
-    #qrError {
-      color: #d9534f;
-      font-weight: bold;
-      margin-top: 15px;
-    }
+    body{font-family:Arial,sans-serif;background:#f5f7fa;margin:0;padding:0;color:#222}
+    .header{background:#0d6efd;color:white;text-align:center;padding:20px;border-radius:0 0 20px 20px}
+    .header img{width:90px;height:90px;border-radius:50%;object-fit:cover;background:white;padding:5px}
+    .header h1{margin:10px 0 5px}.header p{margin:0}
+    .container{max-width:700px;margin:auto;padding:20px}
+    .timer{position:sticky;top:0;z-index:1000;text-align:center;font-size:25px;font-weight:bold;color:#d9534f;background:white;margin:20px 0;padding:15px;border-radius:15px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+    #timer{font-size:30px;font-weight:bold}
+    .info,.question{background:white;padding:18px;border-radius:15px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+    input[type="text"]{width:100%;box-sizing:border-box;padding:12px;margin-top:8px;margin-bottom:12px;border:1px solid #ccc;border-radius:10px;font-size:16px}
+    .question h3{margin-top:0;color:#0d6efd;font-size:18px;line-height:1.6}
+    label{display:block;padding:10px;margin:7px 0;background:#f1f3f5;border-radius:10px;cursor:pointer;line-height:1.6}
+    label:hover{background:#e2e6ea}
+    label input[type="radio"]{margin-left:8px}
+    #submitBtn{width:100%;padding:15px;border:none;border-radius:12px;background:#198754;color:white;font-size:18px;font-weight:bold;cursor:pointer;margin-top:10px;margin-bottom:30px}
+    #submitBtn:hover{background:#157347}
+    #submitBtn:disabled{background:#777;cursor:not-allowed}
+    #result{display:none;background:white;margin-top:20px;padding:20px;border-radius:15px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+    #scoreText{font-size:25px;font-weight:bold;color:#198754}
+    #qrcode{margin-top:20px;overflow:auto}
+    #qrcode svg{max-width:100%;height:auto}
+    #qrError{color:#d9534f;font-weight:bold;margin-top:15px}
   </style>
 </head>
-
 <body>
   <div class="header">
     <img src="./images/church-logo.jpg" alt="شعار الكنيسة">
     <h1>مسابقة درس الكتاب</h1>
     <p>اختبار الخدام ❤️</p>
   </div>
-
   <div class="container">
-    <div class="timer">
-      ⏱️ الوقت المتبقي:
-      <span id="timer">10:00</span>
-    </div>
-
+    <div class="timer">⏱️ الوقت المتبقي: <span id="timer">10:00</span></div>
     <div id="quizArea">
       <div class="info">
         <label for="name">الاسم</label>
         <input type="text" id="name" placeholder="اكتب اسمك">
-
         <label for="service">اسم الخدمة</label>
         <input type="text" id="service" placeholder="اكتب اسم الخدمة">
       </div>
-
       <form id="quizForm">
         <p><strong>الأسئلة: اختار الإجابة الصحيحة من بين الإجابات.</strong></p>
 
         <div class="question">
-          <h3>1) كان عمر يوسف حينما باعه إخوته</h3>
-          <label><input type="radio" name="q1" value="1"> خمسة عشر سنة</label>
-          <label><input type="radio" name="q1" value="2"> ثلاثون سنة</label>
-          <label><input type="radio" name="q1" value="3"> سبعة عشر سنة</label>
-          <label><input type="radio" name="q1" value="4"> عشر سنوات</label>
+          <h3>1) الاصحاح الأول: ثم قام ملك جديد على مصر لم يكن يعرف ......</h3>
+          <label><input type="radio" name="q1" value="1"> يعقوب</label>
+          <label><input type="radio" name="q1" value="2"> إبراهيم</label>
+          <label><input type="radio" name="q1" value="3"> يوسف</label>
+          <label><input type="radio" name="q1" value="4"> إسحق</label>
         </div>
 
         <div class="question">
-          <h3>2) أخذت ثامار من يهوذا رهنًا</h3>
-          <label><input type="radio" name="q2" value="1"> جدي ماعز من الغنم</label>
-          <label><input type="radio" name="q2" value="2"> خاتم وعصابة وعصا</label>
-          <label><input type="radio" name="q2" value="3"> عباءة ورداء وعصا</label>
-          <label><input type="radio" name="q2" value="4"> عشرون من الفضة</label>
+          <h3>2) الاصحاح الثاني: نزلت ...... مع جواريها لتغتسل في النهر</h3>
+          <label><input type="radio" name="q2" value="1"> مريم</label>
+          <label><input type="radio" name="q2" value="2"> ابنة فرعون</label>
+          <label><input type="radio" name="q2" value="3"> ابنة يوقيم</label>
+<label><input type="radio" name="q2" value="4"> أم مريم</label>
         </div>
 
         <div class="question">
-          <h3>3) كان عمل الرجل المصري الذي اشترى يوسف</h3>
-          <label><input type="radio" name="q3" value="1"> كبير الكهنة أون</label>
-          <label><input type="radio" name="q3" value="2"> فرعون مصر</label>
-          <label><input type="radio" name="q3" value="3"> رئيس الخبازين</label>
-          <label><input type="radio" name="q3" value="4"> رئيس الشرط</label>
+          <h3>3) الاصحاح الثالث: نظر الرب إلى مذلة شعبه الذي كان في ......</h3>
+          <label><input type="radio" name="q3" value="1"> مصر</label>
+          <label><input type="radio" name="q3" value="2"> مديان</label>
+          <label><input type="radio" name="q3" value="3"> كنعان</label>
+          <label><input type="radio" name="q3" value="4"> فلسطين</label>
         </div>
 
         <div class="question">
-          <h3>4) كان حلم الخباز</h3>
-          <label><input type="radio" name="q4" value="1"> ثلاث سلال مملوءة خبزًا</label>
-          <label><input type="radio" name="q4" value="2"> ثلاثة فروع كرمة أفرخت</label>
-          <label><input type="radio" name="q4" value="3"> ثلاث بقرات سمينة</label>
-          <label><input type="radio" name="q4" value="4"> ثلاث عناقيد عنب</label>
+          <h3>4) الاصحاح الرابع: صارت العصا التي في يد موسى ......</h3>
+          <label><input type="radio" name="q4" value="1"> عصفورة</label>
+          <label><input type="radio" name="q4" value="2"> سلحفاة</label>
+          <label><input type="radio" name="q4" value="3"> حمامة</label>
+          <label><input type="radio" name="q4" value="4"> حية</label>
         </div>
 
         <div class="question">
-          <h3>5) تفسير وتعبير حلم فرعون</h3>
-          <label><input type="radio" name="q5" value="1"> 7 سنوات جوع وبعدها 7 سنوات شبع</label>
-          <label><input type="radio" name="q5" value="2"> 10 سنوات شبع وبعدها 4 سنوات جوع</label>
-          <label><input type="radio" name="q5" value="3"> 7 سنوات شبع وبعدها 7 سنوات جوع</label>
-          <label><input type="radio" name="q5" value="4"> 5 سنوات جوع وبعدها 7 سنوات شبع</label>
+          <h3>5) الاصحاح الخامس: قال ...... لا أعرف الرب وإسرائيل لا أطلقه</h3>
+          <label><input type="radio" name="q5" value="1"> موسى</label>
+          <label><input type="radio" name="q5" value="2"> فرعون</label>
+          <label><input type="radio" name="q5" value="3"> هارون</label>
+          <label><input type="radio" name="q5" value="4"> إسرائيل</label>
         </div>
 
         <div class="question">
-          <h3>6) طلب يوسف أن يأتوا بأخيهم الصغير</h3>
-          <label><input type="radio" name="q6" value="1"> يهوذا</label>
-          <label><input type="radio" name="q6" value="2"> بنيامين</label>
-          <label><input type="radio" name="q6" value="3"> شمعون</label>
-          <label><input type="radio" name="q6" value="4"> دان</label>
+          <h3>6) الاصحاح السادس: أقمت معهم عهدي أن أعطيهم أرض ......</h3>
+          <label><input type="radio" name="q6" value="1"> فلسطين</label>
+          <label><input type="radio" name="q6" value="2"> كنعان</label>
+          <label><input type="radio" name="q6" value="3"> آشور</label>
+          <label><input type="radio" name="q6" value="4"> مصر</label>
         </div>
 
         <div class="question">
-          <h3>7) أرسل إسرائيل هدية إلى مصر</h3>
-          <label><input type="radio" name="q7" value="1"> غنم ومعز وبقر</label>
-          <label><input type="radio" name="q7" value="2"> ذهب وفضة</label>
-          <label><input type="radio" name="q7" value="3"> قماش وحرير وكتان</label>
-          <label><input type="radio" name="q7" value="4"> مكسرات لوز وفستق وعسل والبلسان</label>
+          <h3>7) الاصحاح السابع: عصا هارون استطاعت أن تتحول إلى ثعبان وتأكل ......</h3>
+          <label><input type="radio" name="q7" value="1"> ثعابين السحرة</label>
+          <label><input type="radio" name="q7" value="2"> الناس</label>
+          <label><input type="radio" name="q7" value="3"> فرعون</label>
+          <label><input type="radio" name="q7" value="4"> موسى</label>
         </div>
 
         <button type="submit" id="submitBtn">إرسال الإجابات</button>
       </form>
     </div>
-
     <div id="result">
       <h2>🎉 تم تسليم الاختبار</h2>
-      <p id="scoreText">تم تسليم الإجابة بنجاح Thanks🥰❤️</p>
+      <p id="scoreText"></p>
       <p>امسح الـ QR Code لتسجيل النتيجة والإجابات.</p>
       <div id="qrcode"></div>
       <p id="qrError"></p>
     </div>
   </div>
-
   <script>
-    const scannerURL =
-      "https://script.google.com/macros/s/AKfycbwfqwnUDieOCOScxoXwHZxrrALHOKxLIQvKvEx9W3poPdsxka1kVF8U3zVKXKbcIsM/exec";
-
-    const TOTAL_QUESTIONS = 7;
-
-    const form = document.getElementById("quizForm");
-    const timerElement = document.getElementById("timer");
-    const result = document.getElementById("result");
-    const scoreText = document.getElementById("scoreText");
-    const qrCodeElement = document.getElementById("qrcode");
-    const qrError = document.getElementById("qrError");
-    const submitBtn = document.getElementById("submitBtn");
-    const quizArea = document.getElementById("quizArea");
-
-    const TOTAL_TIME = 10 * 60 * 1000;
-    let endTime = Date.now() + TOTAL_TIME;
-    let submitted = false;
-
-    function updateTimer() {
-      if (submitted) return;
-
-      const remaining = Math.max(0, endTime - Date.now());
-      const totalSeconds = Math.floor(remaining / 1000);
-      const minutes = Math.floor(totalSeconds / 60);
-      const seconds = totalSeconds % 60;
-
-      timerElement.textContent =
-        String(minutes).padStart(2, "0") + ":" +
-        String(seconds).padStart(2, "0");
-
-      if (remaining <= 0) {
-        timerElement.textContent = "00:00";
-        submitQuiz(true);
-      }
+    const scannerURL="https://script.google.com/macros/s/AKfycbwfqwnUDieOCOScxoXwHZxrrALHOKxLIQvKvEx9W3poPdsxka1kVF8U3zVKXKbcIsM/exec";
+    const TOTAL_QUESTIONS=7;
+    const CORRECT_ANSWERS=["3","2","1","4","2","2","1"];
+    const form=document.getElementById("quizForm");
+    const timerElement=document.getElementById("timer");
+    const result=document.getElementById("result");
+    const scoreText=document.getElementById("scoreText");
+    const qrCodeElement=document.getElementById("qrcode");
+    const qrError=document.getElementById("qrError");
+    const submitBtn=document.getElementById("submitBtn");
+    const quizArea=document.getElementById("quizArea");
+    const TOTAL_TIME=10*60*1000;
+    let endTime=Date.now()+TOTAL_TIME;
+    let submitted=false;
+    function updateTimer(){
+      if(submitted)return;
+      const remaining=Math.max(0,endTime-Date.now());
+      const totalSeconds=Math.floor(remaining/1000);
+      const minutes=Math.floor(totalSeconds/60);
+      const seconds=totalSeconds%60;
+      timerElement.textContent=String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
+      if(remaining<=0){timerElement.textContent="00:00";submitQuiz(true);}
     }
-
     updateTimer();
-    const timerInterval = setInterval(updateTimer, 250);
-
-    form.addEventListener("submit", function(event) {
-      event.preventDefault();
-      submitQuiz(false);
-    });
-
-    function submitQuiz(autoSubmit) {
-      if (submitted) return;
-
-      const name = document.getElementById("name").value.trim();
-      const service = document.getElementById("service").value.trim();
-
-      if (!autoSubmit) {
-        if (!name) {
-          alert("من فضلك اكتب اسمك أولًا.");
-          return;
-        }
-
-        if (!service) {
-          alert("من فضلك اكتب اسم الخدمة أولًا.");
-          return;
-        }
+    const timerInterval=setInterval(updateTimer,250);
+form.addEventListener("submit",function(event){event.preventDefault();submitQuiz(false);});
+    function submitQuiz(autoSubmit){
+      if(submitted)return;
+      const name=document.getElementById("name").value.trim();
+      const service=document.getElementById("service").value.trim();
+      if(!autoSubmit){
+        if(!name){alert("من فضلك اكتب اسمك أولًا.");return;}
+        if(!service){alert("من فضلك اكتب اسم الخدمة أولًا.");return;}
       }
-
-      submitted = true;
+      submitted=true;
       clearInterval(timerInterval);
-      submitBtn.disabled = true;
-
-      const answerCodes = [];
-      for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
-        const selected = document.querySelector(
-          'input[name="q' + i + '"]:checked'
-        );
-        answerCodes.push(selected ? selected.value : "0");
+      submitBtn.disabled=true;
+      const answerCodes=[];
+      for(let i=1;i<=TOTAL_QUESTIONS;i++){
+        const selected=document.querySelector('input[name="q'+i+'"]:checked');
+        answerCodes.push(selected?selected.value:"0");
       }
-
-      quizArea.style.display = "none";
-      document.querySelector(".timer").style.display = "none";
-      result.style.display = "block";
-
-      scoreText.textContent = "تم تسليم الإجابة بنجاح Thanks🥰❤️";
-
-      let resultText = "";
-      resultText += "الاسم: " + (name || "لم يُكتب") + "\n";
-      resultText += "الخدمة: " + (service || "لم تُكتب") + "\n";
-      resultText += "اج:" + answerCodes.join(",") + "\n";
-
-      try {
-        if (typeof qrcode === "undefined") {
-          throw new Error("مكتبة QR Code غير موجودة");
-        }
-
-        qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
-
-        const qr = qrcode(0, "M");
-        const qrData = scannerURL + "?data=" + encodeURIComponent(resultText);
-
-        qr.addData(qrData, "Byte");
+      quizArea.style.display="none";
+      document.querySelector(".timer").style.display="none";
+      result.style.display="block";
+      let score=0;
+      for(let i=0;i<TOTAL_QUESTIONS;i++){if(answerCodes[i]===CORRECT_ANSWERS[i])score++;}
+      scoreText.textContent="درجتك: "+score+" من "+TOTAL_QUESTIONS+" 🎉";
+      let resultText="";
+      resultText+="الاسم: "+(name||"لم يُكتب")+"\n";
+      resultText+="الخدمة: "+(service||"لم تُكتب")+"\n";
+      resultText+="اج:"+answerCodes.join(",")+"\n";
+      resultText+="الدرجة: "+score+"/"+TOTAL_QUESTIONS+"\n";
+      try{
+        if(typeof qrcode==="undefined"){throw new Error("مكتبة QR Code غير موجودة");}
+        qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"];
+        const qr=qrcode(0,"M");
+        const qrData=scannerURL+"?data="+encodeURIComponent(resultText);
+        qr.addData(qrData,"Byte");
         qr.make();
-
-        qrCodeElement.innerHTML = qr.createSvgTag({
-          cellSize: 5,
-          margin: 4,
-          scalable: true
-        });
-      } catch (error) {
+        qrCodeElement.innerHTML=qr.createSvgTag({cellSize:5,margin:4,scalable:true});
+      }catch(error){
         console.error(error);
-        qrError.textContent = "حدث خطأ أثناء إنشاء QR Code.";
+        qrError.textContent="حدث خطأ أثناء إنشاء QR Code.";
       }
     }
   </script>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js");
+  }
+</script>
 </body>
 </html>
-Compose
-Write to Yoliana Michael
